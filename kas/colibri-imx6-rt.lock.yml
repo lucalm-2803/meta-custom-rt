@@ -1,0 +1,16 @@
+header:
+  version: 14
+
+overrides:
+  repos:
+    poky:
+      commit: 104772c5fd0653290cbb5e4b77813343957939cc
+    meta-freescale:
+      commit: 114dda1a7639cac34e4e63c352e433d2d011a39c
+    meta-freescale-3rdparty:
+      commit: ce10c065119c2d4e359235c77aae7e0d843533ef
+    meta-toradex-bsp-common:
+      commit: 8f13083c771e7187b61eb83e5ae216498e55864a
+    meta-toradex-nxp:
+      commit: b0b9f0fd9d3e4854e3d764bcd2b383b337318f3a
+

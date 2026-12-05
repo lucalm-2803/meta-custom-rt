@@ -1,0 +1,23 @@
+# Diretórios gerados pelo kas / Yocto (caso KAS_WORK_DIR não seja usado)
+build/
+layers/
+downloads/
+sstate-cache/
+tmp/
+cache/
+
+# Arquivos temporários e de estado do kas
+.config.yaml
+.kas_shell_history
+
+# Arquivos de compilação, logs e Python
+*.log
+*.pyc
+__pycache__/
+
+# Editores e sistema operacional
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store

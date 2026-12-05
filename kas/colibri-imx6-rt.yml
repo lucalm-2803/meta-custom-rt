@@ -1,0 +1,83 @@
+header:
+  version: 14
+
+machine: colibri-imx6
+distro: poky
+target:
+  - core-image-minimal  # Ajuste se utilizar outra receita de imagem alvo
+
+repos:
+  meta-custom-rt:
+    # Camada local: usa o próprio repositório Git onde este arquivo .yml está salvo
+
+  poky:
+    url: https://git.yoctoproject.org/poky
+    path: layers/poky
+    branch: scarthgap
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-freescale:
+    url: https://github.com/Freescale/meta-freescale.git
+    path: layers/meta-freescale
+    branch: scarthgap
+
+  meta-freescale-3rdparty:
+    url: https://github.com/Freescale/meta-freescale-3rdparty.git
+    path: layers/meta-freescale-3rdparty
+    branch: scarthgap
+
+  meta-toradex-bsp-common:
+    url: https://git.toradex.com/meta-toradex-bsp-common.git
+    path: layers/meta-toradex-bsp-common
+    branch: scarthgap-7.x.y
+
+  meta-toradex-nxp:
+    url: https://git.toradex.com/meta-toradex-nxp.git
+    path: layers/meta-toradex-nxp
+    branch: scarthgap-7.x.y
+
+bblayers_conf_header:
+  standard: |
+    POKY_BBLAYERS_CONF_VERSION = "2"
+    BBPATH = "${TOPDIR}"
+    BBFILES ?= ""
+
+local_conf_header:
+  standard: |
+    CONF_VERSION = "2"
+    EXTRA_IMAGE_FEATURES ?= "debug-tweaks"
+    USER_CLASSES ?= "buildstats"
+    PATCHRESOLVE = "noop"
+    PACKAGECONFIG:append:pn-qemu-system-native = " sdl"
+    BB_DISKMON_DIRS ??= "\
+        STOPTASKS,${TMPDIR},1G,100K \
+        STOPTASKS,${DL_DIR},1G,100K \
+        STOPTASKS,${SSTATE_DIR},1G,100K \
+        STOPTASKS,/tmp,100M,100K \
+        HALT,${TMPDIR},100M,1K \
+        HALT,${DL_DIR},100M,1K \
+        HALT,${SSTATE_DIR},100M,1K \
+        HALT,/tmp,10M,1K"
+
+  bsp-toradex: |
+    ACCEPT_FSL_EULA = "1"
+    MACHINEOVERRIDES .= ":use-mainline-bsp"
+    PREFERRED_PROVIDER_virtual/kernel = "linux-toradex-upstream-rt"
+    PREFERRED_PROVIDER_virtual/bootloader = "u-boot-toradex"
+    PREFERRED_PROVIDER_u-boot = "u-boot-toradex"
+    KERNEL_DEVICETREE:append = " nxp/imx/imx6dl-colibri-eval-v3.dtb nxp/imx/imx6dl-colibri-aster.dtb"
+    IMAGE_FSTYPES:append = " wic wic.gz"
+    IMAGE_BOOT_FILES:append = " SPL u-boot.img"
+
+  rt-tuning: |
+    RT_KERNEL_ARGS = " isolcpus=domain,managed_irq,1 nohz_full=1 rcu_nocbs=1 irqaffinity=0 workqueue.unbound_cpus=0 cpuidle.off=1 nosoftlockup printk.time=1"
+    APPEND:append = "${RT_KERNEL_ARGS}"
+    UBOOT_EXTLINUX_KERNEL_ARGS:append = "${RT_KERNEL_ARGS}"
+    IMAGE_INSTALL:append = " rt-tests stress-ng"
+
+  distro-version: |
+    DISTRO_VERSION = "1.0.0"
+
