@@ -1,0 +1,11 @@
+# Para gravar a imagem da distro em um SDCARD
+
+$ lsblk -d -o NAME,SIZE,MODEL,TRAN
+
+# Antes de gravar a imagem na unidade de memória não volátil, formatar e gerar uma partição fat32 ou ext4 com o gparted
+$ sudo gparted
+
+$ ls -lh tmp/deploy/images/colibri-imx6/core-image-full-cmdline-colibri-imx6* tmp/deploy/images/colibri-imx6/SPL tmp/deploy/images/colibri-imx6/u-boot.img
+
+$ zcat tmp/deploy/images/colibri-imx6/core-image-full-cmdline-colibri-imx6.rootfs.wic.gz | sudo dd of=/dev/sdc0 bs=4M status=progress conv=fsync
+$

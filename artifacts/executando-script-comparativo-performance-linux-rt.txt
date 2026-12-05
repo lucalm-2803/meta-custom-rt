@@ -1,0 +1,17 @@
+# Criar o ambiente isolado do python (caso ele ainda nao exista.
+python3 -m venv .venv_plot
+
+# Ativar o ambiente.
+source .venv_plot/bin/activate
+
+# Executar o script.
+python3 plot_cyclictest.py
+
+# Desativar o ambiente.
+deactivate
+
+# Necessario os seguintes arquivos na mesma pasta do script:
+# baseline_hist.txt
+# stress_hist.txt
+# stress_eth0_hist.txt
+
