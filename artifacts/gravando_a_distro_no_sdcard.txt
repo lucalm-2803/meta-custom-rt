@@ -1,18 +1,21 @@
 # 1. Identificar o cartão SD (ex.: /dev/sdc ou /dev/mmcblk0 — nunca /dev/sdc0)
 lsblk -d -o NAME,SIZE,MODEL,TRAN
 
-# 2. Definir a pasta de imagens do build com kas e conferir os arquivos
+# 2. Antes de gravar a imagem na unidade de memória não volátil, formatar e gerar uma partição fat32 ou ext4 com o gparted
+$ sudo gparted
+
+# 3. Definir a pasta de imagens do build com kas e conferir os arquivos
 IMG_DIR=~/yocto-kas-work/build-colibri-rt/tmp/deploy/images/colibri-imx6
 ls -lh "$IMG_DIR"/core-image-full-cmdline-colibri-imx6* "$IMG_DIR"/SPL "$IMG_DIR"/u-boot.img
 
-# 3. Desmontar partições existentes (substitua sdX pelo seu dispositivo)
+# 4. Desmontar partições existentes (substitua sdX pelo seu dispositivo)
 sudo umount /dev/sdc* 2>/dev/null || true
 
-# 4. Gravar a imagem .wic.gz no cartão SD
-zcat "$IMG_DIR/core-image-full-cmdline-colibri-imx6.rootfs.wic.gz" | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
+# 5. Gravar a imagem .wic.gz no cartão SD
+zcat zcat ~/yocto-kas-work/build-colibri-rt/tmp/deploy/images/colibri-imx6/core-image-full-cmdline-colibri-imx6.rootfs.wic.gz | sudo dd of=/dev/sdc bs=4M status=progress conv=fsync
 sync
 
-# 5. Validar as partições gravadas
+# 6. Validar as partições gravadas
 sudo partprobe /dev/sdc
 lsblk -o NAME,SIZE,FSTYPE,LABEL /dev/sdc
 
