@@ -4,7 +4,7 @@ header:
 machine: colibri-imx6
 distro: poky
 target:
-  - core-image-minimal  # Ajuste se utilizar outra receita de imagem alvo
+  - core-image-full-cmdline  # Ajuste se utilizar outra receita de imagem alvo
 
 repos:
   meta-custom-rt:
