@@ -5,6 +5,7 @@ downloads/
 sstate-cache/
 tmp/
 cache/
+artifacts/.venv_plot
 
 # Arquivos temporários e de estado do kas
 .config.yaml
