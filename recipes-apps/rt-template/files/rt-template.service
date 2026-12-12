@@ -1,0 +1,17 @@
+[Unit]
+Description=Aplicacao Tempo Real (Core 1 FIFO + Core 0 Telemetria)
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/rt-template
+LimitMEMLOCK=infinity
+LimitRTPRIO=99
+Restart=on-failure
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
